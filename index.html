@@ -17,10 +17,10 @@
   <header class="hero" data-scroll="leave">
     <div class="wrap">
       <div class="hero-text">
-        <nav class="top fade" aria-label="Links"><a href="#pipeline">Pipeline</a><a href="#work">Work</a><a href="Nguyen-Vu-Truong-Phuc-CV.pdf">CV</a><a href="https://github.com/pn849222-hub">GitHub</a></nav>
+        <nav class="top fade" aria-label="Links"><a href="#work">Work</a><a href="#pipeline">Pipeline</a><a href="Nguyen-Vu-Truong-Phuc-CV.pdf">CV</a><a href="https://github.com/pn849222-hub">GitHub</a></nav>
         <h1 class="big" lang="vi">Phúc</h1>
         <p class="full fade" lang="vi">Nguyễn Vũ Trường Phúc</p>
-        <p class="intro fade">Backend and data developer in Ho Chi Minh City. I build .NET APIs and Python data pipelines, and I co-founded VANG LAI.</p>
+        <p class="intro fade">Backend and data developer in Ho Chi Minh City. I build .NET APIs, Python data pipelines and AI chatbots for small shops, and I co-founded VANG&nbsp;LAI.</p>
         <div class="actions fade">
           <a class="btn solid" href="mailto:pn849222@gmail.com">Email me</a>
           <a class="btn" href="Nguyen-Vu-Truong-Phuc-CV.pdf">Download CV</a>
@@ -31,10 +31,46 @@
   </header>
 
   <main>
+    <section class="gallery" id="work" aria-labelledby="built">
+      <div class="gallery-stage">
+        <div class="wrap"><h2 id="built">Things I've built</h2></div>
+        <div class="rail wrap">
+          <article class="panel">
+            <img src="assets/vanglai-home.webp" width="1440" height="776" alt="VANG LAI home page with the headline Vào sân. Đúng nhịp.">
+            <div>
+              <h3>VANG LAI</h3>
+              <p class="role">Co-founder</p>
+              <p>A platform for drop-in badminton: find a session, sign up, pay and play, on web and mobile. I review code before it reaches the main branch, and I did its security pass.</p>
+              <p class="cap">Running locally with demo data.</p>
+            </div>
+          </article>
+          <article class="panel">
+            <img src="assets/spa-chatbot.webp" width="940" height="704" loading="lazy" alt="Chat with Hoa Sứ Spa: asked about nail polish, the bot hands over to staff; asked for a cheap combo, it quotes 399.000đ and the price list beside it highlights that combo.">
+            <div>
+              <h3>Spa chatbot</h3>
+              <p class="role">Own project</p>
+              <p>Answers a spa's customers on Zalo and on the web, only from the spa's price list, even when they type Vietnamese without tone marks. A price guard replaces any amount the model makes up.</p>
+              <p class="cap">The spa is made up for the demo.</p>
+              <p><a href="spa-chatbot/">How it works</a></p>
+            </div>
+          </article>
+          <article class="panel">
+            <img src="assets/jobmarket-chart.webp" width="1290" height="870" loading="lazy" alt="Chart of advertised monthly salary by seniority.">
+            <div>
+              <h3>Vietnam IT job market</h3>
+              <p class="role">Sole author</p>
+              <p>672 live postings from 320 companies, collected, cleaned into SQLite and analysed. 73% never say what they pay. A read-only REST API serves the data: ASP.NET Core, Dapper, Docker, 11 tests.</p>
+              <p><a href="https://pn849222-hub.github.io/vn-it-job-market/">Read the case study</a> &nbsp; <a href="#pipeline">See the pipeline</a></p>
+              <p><a href="https://github.com/pn849222-hub/vn-it-job-market">Pipeline code</a> &nbsp; <a href="https://github.com/pn849222-hub/job-market-api">API code</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="pipe" id="pipeline" aria-labelledby="pipe-title">
       <div class="wrap pipe-head">
         <h2 id="pipe-title">One job posting, through my pipeline</h2>
-        <p>A real posting, followed from the job board to the API. Keep scrolling.</p>
+        <p>Inside the job market project: a real posting, followed from the job board to the API. Keep scrolling.</p>
       </div>
       <div class="pipe-track" data-scroll="track">
         <div class="pipe-stage">
@@ -153,50 +189,6 @@ salary_max_usd   <mark>608.37</mark>
       <p class="wrap after">Every number in the case study came out of this pipeline. <a href="https://pn849222-hub.github.io/vn-it-job-market/">Read the case study</a>.</p>
     </section>
 
-    <section class="gallery" id="work" data-scroll="track" data-rail aria-labelledby="built">
-      <div class="gallery-stage">
-        <div class="wrap"><h2 id="built">Things I've built</h2></div>
-        <div class="rail wrap">
-          <article class="panel">
-            <img src="assets/vanglai-home.webp" width="1440" height="776" alt="VANG LAI home page with the headline Vào sân. Đúng nhịp.">
-            <div>
-              <h3>VANG LAI</h3>
-              <p class="role">Co-founder</p>
-              <p>A platform for drop-in badminton: find a session, sign up, pay and play, on web and mobile. I review code before it reaches the main branch, and I did its security pass.</p>
-              <p class="cap">Running locally with demo data.</p>
-            </div>
-          </article>
-          <article class="panel">
-            <img src="assets/spa-chatbot.webp" width="940" height="704" loading="lazy" alt="Chat with Hoa Sứ Spa: asked about nail polish, the bot hands over to staff; asked for a cheap combo, it quotes 399.000đ and the price list beside it highlights that combo.">
-            <div>
-              <h3>Spa chatbot</h3>
-              <p class="role">Own project</p>
-              <p>Answers a spa's customers on Zalo and on the web, only from the spa's price list, even when they type Vietnamese without tone marks. A price guard replaces any amount the model makes up.</p>
-              <p class="cap">The spa is made up for the demo.</p>
-              <p><a href="spa-chatbot/">How it works</a></p>
-            </div>
-          </article>
-          <article class="panel">
-            <img src="assets/jobmarket-chart.webp" width="1290" height="870" alt="Chart of advertised monthly salary by seniority.">
-            <div>
-              <h3>Vietnam IT job market</h3>
-              <p class="role">Sole author</p>
-              <p>672 live postings from 320 companies, collected, cleaned into SQLite and analysed. 73% never say what they pay.</p>
-              <p><a href="https://pn849222-hub.github.io/vn-it-job-market/">Read the case study</a> &nbsp; <a href="https://github.com/pn849222-hub/vn-it-job-market">Source code</a></p>
-            </div>
-          </article>
-          <article class="panel">
-            <img src="assets/api-swagger.webp" width="1440" height="1061" alt="Swagger page of the Job Market API.">
-            <div>
-              <h3>Job market API</h3>
-              <p class="role">Sole author</p>
-              <p>A read-only REST API over that data: ASP.NET Core, Dapper, Docker, 11 tests.</p>
-              <p><a href="https://github.com/pn849222-hub/job-market-api">Source code</a></p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
     <section class="more wrap" aria-labelledby="smaller">
       <h2 id="smaller">Smaller projects</h2>
       <ul class="list">

@@ -2,13 +2,11 @@
 //   track  progress through a tall section whose child is position: sticky
 //   view   progress while the element crosses the viewport
 //   leave  progress while the element scrolls off the top (the hero)
-// The page itself gets --page for the progress bar; [data-step] children get .on once reached. [data-rail] sections get --travel, the
-// distance their horizontal rail has to move. With reduced motion every --p is 1, so the CSS
-// shows each element in its finished state and nothing moves.
+// The page itself gets --page for the progress bar; [data-step] children get .on once reached.
+// With reduced motion every --p is 1, so the CSS shows each element in its finished state and nothing moves.
 (function () {
   var root = document.documentElement;
   var els = Array.prototype.slice.call(document.querySelectorAll('[data-scroll]'));
-  var rails = Array.prototype.slice.call(document.querySelectorAll('[data-rail]'));
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var queued = false;
 
@@ -17,10 +15,6 @@
   function measure() {
     queued = false;
     var vh = window.innerHeight;
-    rails.forEach(function (section) {
-      var rail = section.querySelector('.rail');
-      section.style.setProperty('--travel', Math.max(0, rail.scrollWidth - rail.clientWidth) + 'px');
-    });
     els.forEach(function (el) {
       var p = 1;
       if (!still.matches) {
@@ -40,20 +34,6 @@
 
   function queue() { if (!queued) { queued = true; window.requestAnimationFrame(measure); } }
 
-  // Keyboard users: when focus lands in a panel of a sideways rail, scroll the page to the
-  // point where that panel has slid into view, so the focused link is never off-screen.
-  rails.forEach(function (section) {
-    section.addEventListener('focusin', function (event) {
-      if (still.matches) return;
-      var rail = section.querySelector('.rail');
-      var panel = event.target.closest('.panel');
-      var travel = rail.scrollWidth - rail.clientWidth;
-      if (!panel || travel <= 0 || getComputedStyle(rail).flexDirection !== 'row') return;
-      var p = clamp((panel.offsetLeft - rail.offsetLeft) / travel);
-      var top = section.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: top + p * (section.offsetHeight - window.innerHeight), behavior: 'auto' });
-    });
-  });
   // In-page links (Pipeline, Work) scroll to their section without writing #section into the
   // address bar. A link opened from elsewhere with a hash still lands on its section, and the
   // hash is cleared once the page has loaded.
