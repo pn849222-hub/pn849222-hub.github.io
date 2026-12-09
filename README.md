@@ -13,7 +13,10 @@ Live at https://pn849222-hub.github.io/
   slide the projects sideways. With reduced motion every section shows its finished state; without
   JavaScript the page reads top to bottom.
 - `assets/`: the photo (two-tone), a chart from the job-market project, a Swagger screenshot of
-  the job-market API, and a screenshot of VANG LAI running locally on demo data.
+  the job-market API, a screenshot of VANG LAI running locally on demo data, and the spa chatbot's
+  web chat.
+- `spa-chatbot/`: the spa chatbot project page. It has a commented-out `<video>` slot for the Zalo
+  screen recording; its demo link is a Cloudflare quick tunnel whose address changes on restart.
 - `Nguyen-Vu-Truong-Phuc-CV.pdf`: the one-page CV.
 
 ## Editing

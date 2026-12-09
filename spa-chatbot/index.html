@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spa chatbot on Zalo and the web, by Phúc</title>
+  <meta name="description" content="A chatbot that answers a spa's customers on Zalo and on the web from the spa's price list only, with a guard against made-up prices.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="case-head">
+    <div class="wrap">
+      <nav class="top" aria-label="Links"><a href="../">Phúc</a><a href="../#work">Work</a><a href="https://github.com/pn849222-hub">GitHub</a></nav>
+      <h1>Spa chatbot</h1>
+      <p class="intro">A customer messages a spa at 10 pm: “goi dau duong sinh bao nhiu”. The bot works out that this is the 45-minute herbal hair wash and answers 120.000đ, the price on the spa's list. It answers on Zalo and on a web chat, and it never quotes a price the spa did not write.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://catalog-genealogy-patients-tanks.trycloudflare.com">Chat with the demo</a>
+        <a class="btn" href="mailto:pn849222@gmail.com">Email me</a>
+      </div>
+      <p class="case-note">The demo runs on my home machine, so the link can be down or change. The spa, Hoa Sứ Spa, is made up.</p>
+    </div>
+  </header>
+
+  <main class="wrap case">
+    <figure class="case-shot">
+      <!-- Video slot: when the Zalo screen recording is ready, put it here as
+           <video controls playsinline preload="metadata" poster="../assets/spa-chatbot.webp" width="940" height="704">
+             <source src="../assets/spa-chatbot-zalo.mp4" type="video/mp4"></video>
+           and drop the img below. -->
+      <img src="../assets/spa-chatbot.webp" width="940" height="704" alt="The web chat beside the spa's price list. Asked about nail polish, the bot hands over to staff; asked for a cheap combo, it quotes 399.000đ and the list highlights that combo.">
+      <figcaption>The web chat. The price list beside it lights up the services the bot just quoted.</figcaption>
+    </figure>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How it stays on the price list</h2>
+      <ul class="list case-list">
+        <li><strong>One file is the truth.</strong><span>Services, prices, hours and policies live in one JSON file. The prompt, the price guard and the page all read it, so changing a price is one edit.</span></li>
+        <li><strong>A guard on every reply.</strong><span>Every amount in the answer (320.000đ, 350k, 1tr8) is checked against the list. One that is not there is replaced by the matching rows from the list.</span></li>
+        <li><strong>Hands over when unsure.</strong><span>A service the spa does not offer, a complaint or a medical question gets the staff hand-off and a request for a name and phone number.</span></li>
+        <li><strong>Zalo without a server.</strong><span>The Zalo bot long-polls the Zalo Bot API, so it works from a home machine with no public address. Each chat keeps its last 12 turns.</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="stack">
+      <h2 id="stack">What it runs on</h2>
+      <p class="case-text">Node.js with no framework. A local model (qwen3:8b through Ollama) on my own GPU, or Claude through the API. Two systemd services keep the server and a Cloudflare tunnel running and restart them when they crash. 21 automated tests, including a fake Zalo API that checks the bot answers a real question with the listed price.</p>
+      <p class="case-text">The limit I know about: the guard checks that an amount is on the list, not that it belongs to the service named next to it.</p>
+    </section>
+  </main>
+
+  <footer class="contact">
+    <div class="wrap">
+      <p>Want one for your shop?</p>
+      <a class="mail" href="mailto:pn849222@gmail.com">pn849222@gmail.com</a>
+      <p class="foot"><a href="../">Back to the main page</a><span>Updated 9 December 2026.</span></p>
+    </div>
+  </footer>
+</body>
+</html>
