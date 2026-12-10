@@ -19,9 +19,20 @@ Live at https://pn849222-hub.github.io/
   captions; the 1440 master is kept outside the repo) with its poster frame.
 - `spa-chatbot/`: the spa chatbot project page, with the demo clip; the live demo is offered by
   email, since it runs on a home machine.
-- `Nguyen-Vu-Truong-Phuc-CV.pdf`: the one-page CV.
+- `cv/`: the CV as a page (`cv/index.html`, `cv/cv.css`). Its `@media print` block is the PDF's
+  layout: white, one A4 page.
+- `Nguyen-Vu-Truong-Phuc-CV.pdf`: the one-page CV, printed from `cv/`. Do not edit it by hand.
 
 ## Editing
 
 Change the text in `index.html` and update the date in the footer. Images are WebP, sized for
 a 2x display.
+
+After changing the CV, print the PDF again from the page, so the two never differ:
+
+```bash
+python3 -m http.server 8791 --bind 127.0.0.1 &
+google-chrome-stable --headless --no-pdf-header-footer --virtual-time-budget=10000 \
+  --print-to-pdf=Nguyen-Vu-Truong-Phuc-CV.pdf http://127.0.0.1:8791/cv/
+pdfinfo Nguyen-Vu-Truong-Phuc-CV.pdf | grep Pages   # must say 1
+```

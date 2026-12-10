@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nguyễn Vũ Trường Phúc (Nguyen Vu Truong Phuc), CV</title>
+  <meta name="description" content="CV of Phúc (Ben), a backend and data developer in Ho Chi Minh City: co-founder of VANG LAI, .NET APIs, Python data pipelines and AI chatbots for small shops.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="cv.css">
+</head>
+<body>
+  <header class="case-head cv-head">
+    <div class="wrap">
+      <nav class="top" aria-label="Links"><a href="../">Phúc</a><a href="../#work">Work</a><a href="https://github.com/pn849222-hub">GitHub</a></nav>
+      <h1 lang="vi">Nguyễn Vũ Trường Phúc</h1>
+      <p class="cv-role">Backend and data developer in Ho Chi Minh City, Vietnam</p>
+      <p class="cv-contact"><a href="mailto:pn849222@gmail.com">pn849222@gmail.com</a><a href="https://github.com/pn849222-hub">github.com/pn849222-hub</a><a href="https://pn849222-hub.github.io/">pn849222-hub.github.io</a></p>
+      <div class="actions">
+        <a class="btn solid" href="../Nguyen-Vu-Truong-Phuc-CV.pdf">Download PDF</a>
+        <a class="btn" href="mailto:pn849222@gmail.com">Email me</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap cv">
+    <p class="cv-summary">Co-founder of VANG LAI, a drop-in badminton platform on .NET 10, PostgreSQL and Redis, where I review and merge the code and ran the security and correctness pass. Outside it I build my own tools end to end: Python data pipelines, .NET APIs and AI chatbots for small shops. Native Vietnamese speaker, schooled in English for twelve years.</p>
+
+    <section aria-labelledby="exp">
+      <h2 id="exp">Experience</h2>
+      <article class="cv-item">
+        <p class="when">Jun 2026 – Present <span>Ho Chi Minh City</span></p>
+        <div>
+          <h3>Co-founder, VANG LAI</h3>
+          <p class="stack">.NET 10 / ASP.NET Core, PostgreSQL, Redis, Blazor Server, Expo / React Native, Docker Compose, Traefik</p>
+          <p>A platform to find a drop-in badminton session, sign up, pay the host and play, on web and mobile. I review and merge the code that goes into the main branch.</p>
+          <ul>
+            <li>Security and correctness pass: moved the admin token from sessionStorage into an HttpOnly cookie, added auth guards to the Blazor admin, serialised booking approval to remove a race, and made health checks report the real provider error.</li>
+            <li>Session flow: cancel with a reason, hosts end a session from the web, and <mark>209</mark> API error codes shown in Vietnamese, with a test that fails when a new code has no text.</li>
+            <li>Court arrangement (Google OR-Tools CP-SAT): courts stay full, games in progress are counted, and a player who comes back stays inside the host's level range.</li>
+            <li>First native Android test of the Expo app: fixed the sign-up loop, a navigation error at start-up and a camera prompt that kept coming back; Expo SDK updates so expo-doctor passes 20 of 20.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="proj">
+      <h2 id="proj">Projects</h2>
+      <article class="cv-item">
+        <p class="when">Dec 2026 <span>Own project</span></p>
+        <div>
+          <h3>Zalo chat box: AI customer chat for small shops</h3>
+          <p class="stack">Node.js, Zalo Bot API, Ollama, FPT AI, Claude, DeepSeek</p>
+          <p>One folder describes a shop (items, prices, hours, policies) and the bot answers its customers on Zalo and in a web chat from that folder only, even when they type Vietnamese without tone marks. A price guard replaces any amount the model makes up, unsure questions go to staff, and the AI engine is one setting. An eval script scores each engine on real customer questions; <mark>48</mark> Node tests. <a class="screen-only" href="../spa-chatbot/">Demo page</a></p>
+        </div>
+      </article>
+      <article class="cv-item">
+        <p class="when">2026 <span>Own project</span></p>
+        <div>
+          <h3>World Board: workflow engine for AI-assisted work</h3>
+          <p class="stack">Python, SQLite, pytest</p>
+          <p>A command-driven engine that runs each task in its own process, holds risky work for approval, keeps a timesheet and writes a report per run; a small local model shortlists the specialist for each plan. The pytest suite runs on temporary databases, so live data is never touched.</p>
+        </div>
+      </article>
+      <article class="cv-item">
+        <p class="when">2026 <span>Sole author</span></p>
+        <div>
+          <h3>Vietnam IT job market: data pipeline</h3>
+          <p class="stack">Python, SQLite, pandas</p>
+          <p><mark>672</mark> live postings from 320 companies, read through the board's sitemap after checking robots.txt, rate-limited and resumable, cleaned into SQLite. Every posting declared USD, even “14 – 16 million VND/month”, so the currency is read from the text; keying on each posting's trailing number silently dropped about fifty jobs, fixed by keying on the URL slug. <a class="screen-only" href="https://pn849222-hub.github.io/vn-it-job-market/">Case study</a></p>
+        </div>
+      </article>
+      <article class="cv-item">
+        <p class="when">2026 <span>Sole author</span></p>
+        <div>
+          <h3>Job market API</h3>
+          <p class="stack">.NET 10, Dapper, Docker, xUnit</p>
+          <p>A read-only REST API over that data: Minimal APIs, Dapper on read-only SQLite, Swagger, a multi-stage Docker image running as a non-root user, and 11 xUnit tests, each on its own throwaway database. <a class="screen-only" href="https://github.com/pn849222-hub/job-market-api">Code</a></p>
+        </div>
+      </article>
+      <p class="cv-also">Also on <a href="https://github.com/pn849222-hub">GitHub</a>: a Power BI sales dashboard, a SQL query portfolio, an automatic PDF sales report, VN-Index and HOSE stock analyses, and an nginx, Docker and HTTPS setup.</p>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <dl class="cv-skills">
+        <dt>Languages</dt><dd>C#, Python, SQL, JavaScript / TypeScript, HTML / CSS</dd>
+        <dt>Backend</dt><dd>ASP.NET Core, Minimal APIs, EF Core, Dapper, Node.js, REST API design</dd>
+        <dt>Data</dt><dd>PostgreSQL, SQLite, Redis, pandas, matplotlib, Power BI</dd>
+        <dt>AI</dt><dd>LLM APIs (Claude, DeepSeek, FPT AI), Ollama, evaluation scripts</dd>
+        <dt>Frontend</dt><dd>Blazor Server, React Native / Expo</dd>
+        <dt>Infrastructure</dt><dd>Docker, Docker Compose, Traefik, nginx, Linux, Git</dd>
+        <dt>Testing</dt><dd>xUnit, pytest, Node test runner, end-to-end tests</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="edu">
+      <h2 id="edu">Education and languages</h2>
+      <article class="cv-item">
+        <p class="when">2023 – 2027 <span>Expected</span></p>
+        <div>
+          <h3>BSc Computing, University of Greenwich</h3>
+          <p>Before it, twelve years of schooling in English at an international school.</p>
+        </div>
+      </article>
+      <article class="cv-item">
+        <p class="when screen-only">Languages</p>
+        <div>
+          <h3>Vietnamese (native) and English (fluent)</h3>
+          <p>I also take English to Vietnamese translation and Vietnamese transcription work.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="contact cv-foot">
+    <div class="wrap">
+      <p class="foot"><a href="../">Portfolio</a><a href="../Nguyen-Vu-Truong-Phuc-CV.pdf">CV (PDF)</a><span>Updated 10 December 2026.</span></p>
+    </div>
+  </footer>
+</body>
+</html>

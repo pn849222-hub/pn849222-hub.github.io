@@ -1,0 +1,76 @@
+/* cv/: the CV as a page, on the site's type and colours (../styles.css).
+   The PDF is printed from this page, so the @media print block below is the PDF's layout:
+   white, one A4 page, plain text a CV screener can read. Command in the README. */
+.cv-head h1 { font-size: clamp(48px, 8.4vw, 120px); max-width: 9ch; }
+.cv-role { margin: 26px 0 0; font-weight: 700; font-size: 22px; }
+.cv-contact { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 10px 0 32px; font-size: 18px; }
+.cv-contact a { text-underline-offset: 4px; overflow-wrap: anywhere; }
+
+.cv { padding-top: 72px; }
+.cv-summary { margin: 0 0 88px; font-size: 24px; line-height: 1.5; max-width: 50ch; }
+.cv section { margin-bottom: 88px; }
+.cv h2 { margin: 0 0 28px; font-weight: 900; font-size: clamp(40px, 5.4vw, 72px); line-height: .95; letter-spacing: -.04em; }
+.cv-item { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 48px; border-top: 3px solid var(--ink); padding: 18px 0 30px; }
+.cv-item .when { margin: 3px 0 0; font-weight: 800; font-size: 17px; }
+.cv-item .when span { display: block; font-weight: 400; color: var(--graphite); }
+.cv h3 { margin: 0 0 6px; font-weight: 800; font-size: 26px; line-height: 1.2; letter-spacing: -.02em; }
+.stack { margin: 0 0 12px; font-weight: 600; font-size: 15px; color: var(--graphite); }
+.cv-item p { margin: 0 0 10px; max-width: 66ch; }
+.cv-item ul { margin: 14px 0 0; padding-left: 22px; max-width: 66ch; }
+.cv-item li { margin-bottom: 10px; }
+.cv-item li::marker { content: "■  "; font-size: .7em; }
+.cv a { font-weight: 800; text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: var(--yellow); }
+.cv-also { margin: 0; border-top: 3px solid var(--ink); padding-top: 18px; max-width: 72ch; }
+.cv-skills { display: grid; grid-template-columns: 268px minmax(0, 1fr); margin: 0; }
+.cv-skills dt, .cv-skills dd { margin: 0; border-top: 3px solid var(--ink); padding: 12px 0 14px; }
+.cv-skills dt { font-weight: 800; }
+.cv-foot { margin-top: 24px; padding: 40px 0 48px; }
+.cv-foot .foot { margin: 0; }
+
+@media (max-width: 820px) {
+  .cv-role { font-size: 18px; }
+  .cv-contact { font-size: 16px; }
+  .cv { padding-top: 48px; }
+  .cv-summary { font-size: 19px; margin-bottom: 64px; }
+  .cv section { margin-bottom: 64px; }
+  .cv-item { grid-template-columns: minmax(0, 1fr); padding-bottom: 24px; }
+  .cv-item .when span { display: inline; }
+  .cv-item .when span::before { content: " · "; }
+  .cv h3 { font-size: 22px; }
+  .stack { font-size: 14px; }
+  .cv-skills { grid-template-columns: minmax(0, 1fr); }
+  .cv-skills dt { padding-bottom: 2px; }
+  .cv-skills dd { border-top: 0; padding-top: 0; }
+}
+
+@media print {
+  @page { size: A4; margin: 10mm 13mm 9mm; }
+  body { font-size: 8.9pt; line-height: 1.34; background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  .top, .actions, .cv-foot { display: none; }
+  .cv-head { background: none; padding: 0; }
+  .cv-head h1 { font-size: 20pt; line-height: 1.1; letter-spacing: -.02em; max-width: none; }
+  .cv-role { margin: 1pt 0 0; font-size: 9.6pt; }
+  .cv-contact { margin: 1pt 0 0; font-size: 8.9pt; gap: 0 14pt; }
+  .cv-contact a { text-decoration: none; }
+  .cv { padding: 0; }
+  .cv-summary { margin: 5pt 0 0; font-size: 8.9pt; line-height: 1.34; max-width: none; }
+  .cv section { margin: 0; }
+  .cv h2 { margin: 7pt 0 3pt; padding-bottom: 1.5pt; border-bottom: 1.2pt solid var(--ink); font-size: 10.5pt; line-height: 1.2; letter-spacing: 0; }
+  .cv-item { display: block; border: 0; padding: 0; margin: 0 0 4pt; break-inside: avoid; }
+  .cv-item .when { float: right; margin: 0 0 0 10pt; font-size: 8.2pt; font-weight: 700; }
+  .cv-item .when span { display: inline; font-weight: 400; color: var(--ink); }
+  .cv-item .when span::before { content: " · "; }
+  .cv h3 { margin: 0; font-size: 9.3pt; line-height: 1.3; letter-spacing: 0; }
+  .stack { margin: 0 0 1pt; font-size: 8pt; line-height: 1.3; }
+  .cv-item p { margin: 0; max-width: none; }
+  .cv-item ul { margin: 1pt 0 0; padding-left: 11pt; max-width: none; }
+  .cv-item li { margin: 0 0 1pt; }
+  .cv-item li::marker { content: "▪ "; }
+  .cv a { font-weight: inherit; text-decoration: none; }
+  .screen-only { display: none; }
+  .cv-also { border: 0; padding: 0; max-width: none; }
+  .cv-skills { grid-template-columns: 23mm minmax(0, 1fr); gap: 0 6pt; }
+  .cv-skills dt, .cv-skills dd { border: 0; padding: 0; }
+  mark { background: none; padding: 0; }
+}
